@@ -1,27 +1,22 @@
-// Entry runner: prints the cat's one-star review stored in entry.txt.
+// Entry runner for Node 22: prints entry.txt (the cat's one-star review) to stdout.
+//
+// The review text lives in a sibling file, so this script first figures out
+// its own directory from its module URL, then reads entry.txt from there.
+// Any failure to read the file is reported on stderr and ends the process
+// with exit code 1.
 
-import { dirname, fromFileUrl, join } from "jsr:@std/path@1";
+import { readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-function entryPath(): string {
-  const here = dirname(fromFileUrl(import.meta.url));
-  return join(here, "entry.txt");
-}
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const reviewFile = join(scriptDir, "entry.txt");
 
-async function loadReviewText(): Promise<string> {
-  return await Deno.readTextFile(entryPath());
-}
-
-async function main(): Promise<void> {
-  try {
-    const review = await loadReviewText();
-    await Deno.stdout.write(new TextEncoder().encode(review));
-  } catch (err) {
-    const detail = err instanceof Error ? err.message : String(err);
-    console.error(`Unable to read entry.txt: ${detail}`);
-    Deno.exit(1);
-  }
-}
-
-if (import.meta.main) {
-  await main();
+try {
+  const reviewText = await readFile(reviewFile, "utf8");
+  process.stdout.write(reviewText);
+} catch (error) {
+  const reason = error instanceof Error ? error.message : String(error);
+  console.error(`Could not read entry.txt: ${reason}`);
+  process.exit(1);
 }

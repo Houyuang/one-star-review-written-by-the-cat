@@ -6,12 +6,12 @@ A short, deadpan one-star review of a work-from-home setup, told entirely from t
 [![rank](https://make.fun/badge/u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91/Houyuang/one-star-review-written-by-the-cat/rank.svg)](https://make.fun/bounty/u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91)
 [![reward](https://make.fun/badge/u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91/Houyuang/one-star-review-written-by-the-cat/reward.svg)](https://make.fun/bounty/u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91)
 
-## Running it
+## How to run
 
-From this directory, run:
+You need Node 22. From this directory, run:
 
 ```sh
-deno run --allow-read main.ts
+node main.ts
 ```
 
-That prints the review to stdout. The entry itself lives in `entry.txt`, and `main.ts` simply reads and outputs that file.
+The review itself is stored in `entry.txt`; `main.ts` just loads that file and writes its contents to stdout, unchanged.
